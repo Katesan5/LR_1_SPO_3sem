@@ -1,0 +1,22 @@
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# База данных SQLite
+db.sqlite3
+
+# Файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Логи и временные файлы
+*.log
+tmp/
