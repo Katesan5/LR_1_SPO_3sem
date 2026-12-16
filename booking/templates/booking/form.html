@@ -1,0 +1,36 @@
+<<!DOCTYPE html>
+<html>
+<head>
+    <title>Бронирование оборудования</title>
+</head>
+<body>
+    <h1>Бронирование оборудования</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div style="color: red; margin-bottom: 15px;">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        {% for field in form %}
+        <div style="margin-bottom: 10px;">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+                <span style="color: red; display: block; font-size: 0.9em;">
+                    {{ field.errors }}
+                </span>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <br>
+    <a href="{% url 'reservation_list' %}">К списку</a>
+</body>
+</html>

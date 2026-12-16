@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мои бронирования</title>
+</head>
+<body>
+    <h1>Мои бронирования</h1>
+    <a href="{% url 'reservation_create' %}">Создать бронь</a>
+
+    <form method="get" style="margin-bottom: 20px;">
+        <label for="equipment">Оборудование:</label>
+        <select name="equipment" id="equipment">
+            <option value="">Все</option>
+            {% for eq in equipment_list %}
+                <option value="{{ eq.id }}"
+                    {% if request.GET.equipment == eq.id|stringformat:"s" %}selected{% endif %}>
+                    {{ eq.name }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Применить фильтр</button>
+    </form>
+
+    {% for item in items %}
+    <div style="margin: 10px 0; padding: 10px; border: 1px solid #ccc;">
+        <strong>{{ item.equipment.name }}</strong>:
+        {{ item.start }} — {{ item.end }}
+        <br>
+        Цель: {{ item.purpose }}
+        Статус: {% if item.confirmed %}Подтверждено{% else %}Отменено{% endif %}
+        <br>
+        <a href="{% url 'reservation_edit' item.pk %}">Изменить</a>
+        <form method="post" action="{% url 'reservation_delete' item.pk %}"
+              style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Удалить</button>
+        </form>
+
+        {% if item.confirmed %}
+        <form method="post" action="{% url 'reservation_cancel' item.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" onclick="return confirm('Вы уверены, что хотите отменить эту бронь?');">
+                Отменить
+            </button>
+        </form>
+        {% endif %}
+
+    </div>
+    {% empty %}
+    <p>Бронирований пока нет.</p>
+    {% endfor %}
+</body>
+</html>
