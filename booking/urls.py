@@ -1,4 +1,5 @@
 from django.urls import path
+from .api import MyReservationsAPI
 from . import views
 
 urlpatterns = [
@@ -7,4 +8,5 @@ urlpatterns = [
     path("<int:pk>/edit/", views.reservation_edit, name="reservation_edit"),
     path("<int:pk>/delete/", views.reservation_delete, name="reservation_delete"),
     path("<int:pk>/cancel/", views.reservation_cancel, name="reservation_cancel"),
+    path("api/reservations/", MyReservationsAPI.as_view(), name="reservation_api"),
 ]
